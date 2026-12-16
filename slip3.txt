@@ -1,0 +1,43 @@
+SLIP 3
+M.Sc. Computer Science – I SEM-II | Soft Computing Practical
+Q1. Complement Fuzzy Operations
+Formula: mu(A') = 1 - mu(A).
+# Fuzzy set operations: Union, Intersection, Complement, Difference,
+# Algebraic Sum and Algebraic Product
+A = [0.2, 0.5, 0.7, 0.9]
+B = [0.6, 0.3, 0.8, 0.4]
+union = [max(a, b) for a, b in zip(A, B)]
+intersection = [min(a, b) for a, b in zip(A, B)]
+complement_A = [1 - a for a in A]
+difference_AB = [min(a, 1 - b) for a, b in zip(A, B)]
+algebraic_sum = [a + b - a*b for a, b in zip(A, B)]
+algebraic_product = [a*b for a, b in zip(A, B)]
+print("A =", A)
+print("B =", B)
+print("Union (A U B) =", union)
+print("Intersection (A n B) =", intersection)
+print("Complement of A =", complement_A)
+print("Difference (A-B) =", difference_AB)
+print("Algebraic sum =", algebraic_sum)
+print("Algebraic product =", algebraic_product)
+Q2. B|A Fuzzy Operations
+Assumption: the printed B|A symbol is treated as fuzzy difference B-A. Formula: min(muB, 1-muA).
+# Fuzzy set operations: Union, Intersection, Complement, Difference,
+# Algebraic Sum and Algebraic Product
+A = [0.2, 0.5, 0.7, 0.9]
+B = [0.6, 0.3, 0.8, 0.4]
+union = [max(a, b) for a, b in zip(A, B)]
+intersection = [min(a, b) for a, b in zip(A, B)]
+complement_A = [1 - a for a in A]
+difference_AB = [min(a, 1 - b) for a, b in zip(A, B)]
+algebraic_sum = [a + b - a*b for a, b in zip(A, B)]
+algebraic_product = [a*b for a, b in zip(A, B)]
+print("A =", A)
+print("B =", B)
+print("Union (A U B) =", union)
+print("Intersection (A n B) =", intersection)
+print("Complement of A =", complement_A)
+print("Difference (A-B) =", difference_AB)
+print("Algebraic sum =", algebraic_sum)
+print("Algebraic product =", algebraic_product)
+Viva: Prepare the definition, formula and one example for each operation in this slip.
