@@ -1,0 +1,24 @@
+SLIP 11
+M.Sc. Computer Science – I SEM-II | Soft Computing Practical
+Q1. Cartesian product Fuzzy Operations
+For the standard min-based fuzzy Cartesian product: R(x,y) = min(muA(x), muB(y)).
+# Cartesian product of two fuzzy sets (using minimum)
+A = [0.2, 0.5, 0.8]
+B = [0.4, 0.7]
+R = [[min(a, b) for b in B] for a in A]
+print("A =", A)
+print("B =", B)
+print("Cartesian product (A x B):")
+for row in R:
+ print(row)
+Q2. Lambda cut
+A lambda-cut contains all elements whose membership value is greater than or equal to lambda.
+# Lambda-cut: keep elements whose membership >= lambda
+elements = ["x1", "x2", "x3", "x4", "x5"]
+membership = [0.2, 0.5, 0.7, 0.9, 0.4]
+lam = 0.6
+cut = [elements[i] for i in range(len(elements))
+ if membership[i] >= lam]
+print("Lambda =", lam)
+print("Lambda-cut =", cut)
+Viva: Prepare the definition, formula and one example for each operation in this slip.
