@@ -1,0 +1,52 @@
+SLIP 18
+M.Sc. Computer Science – I SEM-II | Soft Computing Practical
+Q1. Perceptron Learning Rule
+The program trains a single perceptron for the AND truth table using the error-correction learning rule.
+# Perceptron learning rule: AND gate
+# Update: w = w + learning_rate * error * x
+# b = b + learning_rate * error
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [0, 0, 0, 1]
+weights = [0.0, 0.0]
+bias = 0.0
+learning_rate = 0.1
+epochs = 10
+for epoch in range(epochs):
+ total_error = 0
+ for inputs, target in zip(X, y):
+ net = sum(w*x for w, x in zip(weights, inputs)) + bias
+ prediction = 1 if net >= 0 else 0
+ error = target - prediction
+ for j in range(len(weights)):
+ weights[j] += learning_rate * error * inputs[j]
+ bias += learning_rate * error
+ total_error += abs(error)
+ if total_error == 0:
+ break
+print("Weights:", weights)
+print("Bias:", round(bias, 2))
+print("Predictions:")
+for inputs in X:
+ net = sum(w*x for w, x in zip(weights, inputs)) + bias
+ print(inputs, "->", 1 if net >= 0 else 0)
+Q2. Max-Product Composition
+Formula: C(i,k) = max over j of A(i,j) * B(j,k).
+# Max-Product composition: C[i][k] = max_j (A[i][j] * B[j][k])
+A = [[0.2, 0.7, 0.4],
+ [0.9, 0.5, 0.3]]
+B = [[0.6, 0.8],
+ [0.4, 0.7],
+ [0.5, 0.9]]
+rows, common = len(A), len(B)
+cols = len(B[0])
+C = []
+for i in range(rows):
+ row = []
+ for k in range(cols):
+ value = max(A[i][j] * B[j][k] for j in range(common))
+ row.append(round(value, 2))
+ C.append(row)
+print("Max-Product composition:")
+for row in C:
+ print(row)
+Viva: Prepare the definition, formula and one example for each operation in this slip.
