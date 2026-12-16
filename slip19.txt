@@ -1,0 +1,28 @@
+SLIP 19
+M.Sc. Computer Science – I SEM-II | Soft Computing Practical
+Q1. Tanh Activation Function
+Formula: tanh(x) = (e^x - e^(-x)) / (e^x + e^(-x)). Output range: (-1, 1).
+# Tanh activation function
+import math
+values = [-2, -1, 0, 1, 2]
+for x in values:
+ y = math.tanh(x)
+ print("x =", x, " tanh =", round(y, 4))
+Q2. De Morgans law: (A intersection B)' = A' union B'
+Both identities are checked: (A union B)' = A' intersection B' and (A intersection B)' = A' union B'.
+# Verify De Morgan's laws for fuzzy sets
+A = [0.2, 0.5, 0.7, 0.9]
+B = [0.6, 0.3, 0.8, 0.4]
+# Law 1: (A U B)' = A' n B'
+left1 = [1 - max(a, b) for a, b in zip(A, B)]
+right1 = [min(1-a, 1-b) for a, b in zip(A, B)]
+# Law 2: (A n B)' = A' U B'
+left2 = [1 - min(a, b) for a, b in zip(A, B)]
+right2 = [max(1-a, 1-b) for a, b in zip(A, B)]
+print("(A U B)' =", left1)
+print("A' n B' =", right1)
+print("Law 1 verified:", left1 == right1)
+print("(A n B)' =", left2)
+print("A' U B' =", right2)
+print("Law 2 verified:", left2 == right2)
+Viva: Prepare the definition, formula and one example for each operation in this slip.
